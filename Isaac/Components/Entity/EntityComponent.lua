@@ -1,54 +1,54 @@
 ---@alias Function.Entity.Init fun(self: Component.Entity, myContext: Context.Common, type: EntityType | integer, variant: integer, subtype: integer, seed: integer)
----@alias Entity.PreUpdate fun(self: Component.Entity, myContext: Context.Common)
+---@alias Function.Entity.PreUpdate fun(self: Component.Entity, myContext: Context.Common)
 ---@alias Function.Entity.Update fun(self: Component.Entity)
----@alias Entity.Interpolate fun(self: Component.Entity, myContext: Context.Common)
+---@alias Function.Entity.Interpolate fun(self: Component.Entity, myContext: Context.Common)
 ---@alias Function.Entity.Render fun(self: Component.Entity, offset: Vector)
----@alias Entity.RenderShadowLayer fun(self: Component.Entity, offset: Vector)
----@alias Entity.PostRender fun(self: Component.Entity)
----@alias Entity.TakeDamage fun(self: Component.Entity, damage: number, flags: DamageFlag | integer, source: Component.Entity.EntityRef, damageCountdown: integer)
----@alias Entity.Kill fun(self: Component.Entity)
----@alias Entity.Remove fun(self: Component.Entity)
----@alias Entity.TriggerGlowingHourglass fun(self: Component.Entity, myContext: Context.Common)
----@alias Entity.GetRenderZ fun(self: Component.Entity): integer
----@alias Entity.CanOverwrite fun(self: Component.Entity, myContext: Context.Common): boolean
----@alias Entity.SetColor fun(self: Component.Entity, color: Color, duration: integer, priority: integer, fadeout: boolean, shared: boolean)
----@alias Entity.SetCollisionDamage fun(self: Component.Entity, myContext: Context.Common, collisionDamage: number)
----@alias Entity.ClearReferences fun(self: Component.Entity, myContext: Context.Common)
----@alias Entity.CanShutDoors fun(self: Component.Entity) : boolean
----@alias Entity.IsBoss fun(self: Component.Entity) : boolean
----@alias Entity.IsValidTarget fun(self: Component.Entity, myContext: Context.Common, requester: Component.Entity): boolean
----@alias Entity.TryThrow fun(self: Component.Entity, myContext: Context.Common): boolean
----@alias Entity.GetForwardVector fun(self: Component.Entity, myContext: Context.Common): Vector
----@alias Entity.HandleCollision fun(self: Component.Entity, myContext: Context.Common, collider: Component.Entity, low: boolean): boolean
----@alias Entity.ResetColor fun(self: Component.Entity)
----@alias Entity.LoadEntityConfig fun(self: Component.Entity)
+---@alias Function.Entity.RenderShadowLayer fun(self: Component.Entity, offset: Vector)
+---@alias Function.Entity.PostRender fun(self: Component.Entity)
+---@alias Function.Entity.TakeDamage fun(self: Component.Entity, damage: number, flags: DamageFlag | integer, source: Component.Entity.EntityRef, damageCountdown: integer)
+---@alias Function.Entity.Kill fun(self: Component.Entity)
+---@alias Function.Entity.Remove fun(self: Component.Entity)
+---@alias Function.Entity.TriggerGlowingHourglass fun(self: Component.Entity, myContext: Context.Common)
+---@alias Function.Entity.GetRenderZ fun(self: Component.Entity): integer
+---@alias Function.Entity.CanOverwrite fun(self: Component.Entity, myContext: Context.Common): boolean
+---@alias Function.Entity.SetColor fun(self: Component.Entity, color: Color, duration: integer, priority: integer, fadeout: boolean, shared: boolean)
+---@alias Function.Entity.SetCollisionDamage fun(self: Component.Entity, myContext: Context.Common, collisionDamage: number)
+---@alias Function.Entity.ClearReferences fun(self: Component.Entity, myContext: Context.Common)
+---@alias Function.Entity.CanShutDoors fun(self: Component.Entity) : boolean
+---@alias Function.Entity.IsBoss fun(self: Component.Entity) : boolean
+---@alias Function.Entity.IsValidTarget fun(self: Component.Entity, myContext: Context.Common, requester: Component.Entity): boolean
+---@alias Function.Entity.TryThrow fun(self: Component.Entity, myContext: Context.Common): boolean
+---@alias Function.Entity.GetForwardVector fun(self: Component.Entity, myContext: Context.Common): Vector
+---@alias Function.Entity.HandleCollision fun(self: Component.Entity, myContext: Context.Common, collider: Component.Entity, low: boolean): boolean
+---@alias Function.Entity.ResetColor fun(self: Component.Entity)
+---@alias Function.Entity.LoadEntityConfig fun(self: Component.Entity)
 
 ---@class Component.Entity
 ---@field Free fun(self: Component.Entity, myContext: Context.Common)
 ---@field Init Function.Entity.Init
----@field PreUpdate Entity.PreUpdate
+---@field PreUpdate Function.Entity.PreUpdate
 ---@field Update Function.Entity.Update
----@field Interpolate Entity.Interpolate
+---@field Interpolate Function.Entity.Interpolate
 ---@field Render Function.Entity.Render
----@field RenderShadowLayer Entity.RenderShadowLayer
----@field PostRender Entity.PostRender
----@field TakeDamage Entity.TakeDamage
----@field Kill Entity.Kill
----@field Remove Entity.Remove
----@field TriggerGlowingHourglass Entity.TriggerGlowingHourglass
----@field GetRenderZ Entity.GetRenderZ
----@field CanOverwrite Entity.CanOverwrite
----@field SetColor Entity.SetColor
----@field SetCollisionDamage Entity.SetCollisionDamage
----@field ClearReferences Entity.ClearReferences
----@field CanShutDoors Entity.CanShutDoors
----@field IsBoss Entity.IsBoss
----@field IsValidTarget Entity.IsValidTarget
----@field TryThrow Entity.TryThrow
----@field GetForwardVector Entity.GetForwardVector
----@field HandleCollision Entity.HandleCollision
----@field ResetColor Entity.ResetColor
----@field LoadEntityConfig Entity.LoadEntityConfig
+---@field RenderShadowLayer Function.Entity.RenderShadowLayer
+---@field PostRender Function.Entity.PostRender
+---@field TakeDamage Function.Entity.TakeDamage
+---@field Kill Function.Entity.Kill
+---@field Remove Function.Entity.Remove
+---@field TriggerGlowingHourglass Function.Entity.TriggerGlowingHourglass
+---@field GetRenderZ Function.Entity.GetRenderZ
+---@field CanOverwrite Function.Entity.CanOverwrite
+---@field SetColor Function.Entity.SetColor
+---@field SetCollisionDamage Function.Entity.SetCollisionDamage
+---@field ClearReferences Function.Entity.ClearReferences
+---@field CanShutDoors Function.Entity.CanShutDoors
+---@field IsBoss Function.Entity.IsBoss
+---@field IsValidTarget Function.Entity.IsValidTarget
+---@field TryThrow Function.Entity.TryThrow
+---@field GetForwardVector Function.Entity.GetForwardVector
+---@field HandleCollision Function.Entity.HandleCollision
+---@field ResetColor Function.Entity.ResetColor
+---@field LoadEntityConfig Function.Entity.LoadEntityConfig
 ---@field m_damage_entries Component.Entity.DamageEntry[] : 0x8
 ---@field m_damage_damageTaken number : 0x14
 ---@field m_damage_flagsTaken DamageFlag | integer : 0x18
@@ -134,7 +134,7 @@
 ---@field m_timeScale number : 0x2f4
 ---@field m_lastLocalFrame number : 0x2f8
 ---@field m_localFrame number : 0x2fc -- local "Time" for the entity, affected by timeScale
----@field m_slowStatusFrictionMult_qqq number : 0x304
+---@field m_slowingAmount number : 0x304
 ---@field m_invincible boolean : 0x308
 ---@field m_shrink_scale number : 0x30c
 ---@field m_shrink_targetScale number : 0x310

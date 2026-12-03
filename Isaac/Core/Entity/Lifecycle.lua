@@ -60,7 +60,7 @@ local function Init(entity, type, variant, subtype, seed)
     entity.m_poisonDamage = 2.0
     entity.m_burnDamage = 2.0
     entity.m_slowingCountdown = 0
-    entity.m_slowStatusFrictionMult_qqq = 0.9
+    entity.m_slowingAmount = 0.9
     entity.m_charmedCountdown = 0
     entity.m_confusionCountdown = 0
     entity.m_midasFreezeCountdown = 0
@@ -102,7 +102,7 @@ local function Init(entity, type, variant, subtype, seed)
     entity.m_luaData = nil
 end
 
----@class Entity.Init
+---@class Entity.Lifecycle
 local Module = {}
 
 --#region Module

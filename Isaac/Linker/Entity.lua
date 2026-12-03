@@ -487,10 +487,9 @@ function Stub.HasFullHealth(entity) end
 ---@param HitPoints number
 function Stub.AddHealth(entity, HitPoints) end
 
----@param ctx Context.Common
 ---@param entity Component.Entity
 ---@param interpolate boolean
-function Stub.CollideWithGrid(ctx, entity, interpolate) end
+function Stub.CollideWithGrid(entity, interpolate) end
 
 ---@param ctx Context.Common
 ---@param entity Component.Entity
@@ -498,10 +497,9 @@ function Stub.CollideWithGrid(ctx, entity, interpolate) end
 ---@return boolean
 function Stub.WillPlayerCollideWithGrid(ctx, entity, pos) end
 
----@param ctx Context.Common
 ---@param entity Component.Entity
 ---@param forceNoCollide boolean
-function Stub.PlayerCollideWithGrid(ctx, entity, forceNoCollide) end
+function Stub.PlayerCollideWithGrid(entity, forceNoCollide) end
 
 ---@param entity Component.Entity
 ---@param targetee_qqq Component.Entity?

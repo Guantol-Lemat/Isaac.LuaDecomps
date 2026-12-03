@@ -12,13 +12,12 @@ local MathUtils = require("General.Math")
 local ISprite = require("Isaac.Interface.ANM2")
 local IGame = require("Isaac.Interface.Game")
 local ILevel = require("Isaac.Interface.Level")
+local IRoom = require("Isaac.Interface.Room")
 local ISoundEffects = require("Isaac.Interface.SoundEffects")
 local IEntity = require("Isaac.Interface.Entity")
 local IEntityPickup = require("Isaac.Interface.Entity_Pickup")
 local IEntityRef = IEntity.EntityRef
 local IEntityPtr = IEntity.EntityPtr
-
-local LevelMisc = require("Isaac.Core.Level.Misc")
 
 --#endregion
 
@@ -121,6 +120,16 @@ end
 --#endregion
 
 --#region Operations
+
+---@param entity Component.Entity.Player
+local function CoopBaby_Interpolate(entity)
+    if entity.m_variant ~= PlayerVariant.CO_OP_BABY then
+        return
+    end
+
+    entity.m_position = IRoom.GetClampedPositionSquare(g.Game.m_level.m_room, entity.m_position, entity.m_size)
+    entity.m_positionOffset.Y = math.sin((g.Game.m_frameCount + 0.5) * 0.2) * 2
+end
 
 ---@param entity Component.Entity
 local function KnockBack_ApplyImpactDamage(entity)
@@ -242,7 +251,7 @@ local function Bleed_UpdateEffect(entity)
     local damageDistance = entity.m_bleedDamageProgress + (positionDelta * entity.m_timeScale * 0.02)
     entity.m_bleedDamageProgress = damageDistance
 
-    local floor = LevelMisc.GetEffectiveStage(g.Game.m_level)
+    local floor = ILevel.GetEffectiveStage(g.Game.m_level)
     local timesDamaged = math.floor(damageDistance)
     entity.m_bleedDamageProgress = damageDistance - timesDamaged
 
@@ -641,6 +650,12 @@ local function update_countdowns(entity)
 end
 
 ---@param entity Component.Entity
+local function PreUpdate(entity)
+    entity.m_preUpdatePos = VectorUtils.Copy(entity.m_position)
+    entity.m_preUpdateVel = VectorUtils.Copy(entity.m_velocity)
+end
+
+---@param entity Component.Entity
 local function Update(entity)
     if (entity.m_flags & EntityFlag.FLAG_INTERPOLATION_UPDATE) == 0 then
         entity.m_lastLocalFrame = entity.m_localFrame
@@ -702,12 +717,35 @@ local function Update(entity)
     end
 end
 
+---@param entity Component.Entity
+local function Interpolate(entity)
+    if (entity.m_flags & EntityFlag.FLAG_NO_INTERPOLATE) ~= 0 then
+        entity.m_flags = entity.m_flags & ~EntityFlag.FLAG_NO_INTERPOLATE
+        return
+    end
+
+    entity.m_preInterpolatePosition = VectorUtils.Copy(entity.m_position)
+    entity.m_interpolated = true
+
+    entity.m_position = entity.m_position + (entity.m_friction * entity.m_velocity * entity.m_timeScale * 0.5)
+
+    if entity.m_type == EntityType.ENTITY_PLAYER then
+        ---@cast entity Component.Entity.Player
+        IEntity.PlayerCollideWithGrid(entity, true)
+        CoopBaby_Interpolate(entity)
+    else
+        IEntity.CollideWithGrid(entity, true)
+    end
+end
+
 ---@class Entity.Update
 local Module = {}
 
 --#region Module
 
+Module.PreUpdate = PreUpdate
 Module.Update = Update
+Module.Interpolate = Interpolate
 
 --#endregion
 

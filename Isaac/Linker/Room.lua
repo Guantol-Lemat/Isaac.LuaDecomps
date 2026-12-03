@@ -54,7 +54,7 @@ function Stub.IsClear(room) end
 ---@param Pos Vector
 ---@param Margin number
 ---@return Vector
-function Stub.GetClampedPositionWrapper(room, Pos, Margin) end
+function Stub.GetClampedPositionSquare(room, Pos, Margin) end
 
 ---@param room Component.Room
 ---@return Component.EntityList.EL
@@ -1252,7 +1252,7 @@ Interface.GetDoor = Stub.GetDoor
 Interface.GetSpawnSeed = Stub.GetSpawnSeed
 Interface.GetGridEntity = Stub.GetGridEntity
 Interface.IsClear = Stub.IsClear
-Interface.GetClampedPositionWrapper = Stub.GetClampedPositionWrapper
+Interface.GetClampedPositionSquare = Stub.GetClampedPositionSquare
 Interface.GetEntities = Stub.GetEntities
 Interface.GetTintedRockIdx = Stub.GetTintedRockIdx
 Interface.GetTemporaryEffects = Stub.GetTemporaryEffects
