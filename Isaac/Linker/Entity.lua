@@ -523,11 +523,10 @@ function Stub.reset_color(entity) end
 function Stub.IsFrame(ctx, entity, Frame, Offset) end
 
 ---@param entity Component.Entity
----@param ctx Context.Common
 ---@param frame number
 ---@param offset number
 ---@return integer frameDelta
-function Stub.IsTimeScaledFrame(entity, ctx, frame, offset) end
+function Stub.IsTimeScaledFrame(entity, frame, offset) end
 
 ---@param entity Component.Entity
 ---@return Direction | integer

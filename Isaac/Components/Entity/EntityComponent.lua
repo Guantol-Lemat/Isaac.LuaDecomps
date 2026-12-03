@@ -1,6 +1,6 @@
 ---@alias Function.Entity.Init fun(self: Component.Entity, myContext: Context.Common, type: EntityType | integer, variant: integer, subtype: integer, seed: integer)
 ---@alias Entity.PreUpdate fun(self: Component.Entity, myContext: Context.Common)
----@alias Function.Entity.Update fun(self: Component.Entity, myContext: Context.Common)
+---@alias Function.Entity.Update fun(self: Component.Entity)
 ---@alias Entity.Interpolate fun(self: Component.Entity, myContext: Context.Common)
 ---@alias Function.Entity.Render fun(self: Component.Entity, offset: Vector)
 ---@alias Entity.RenderShadowLayer fun(self: Component.Entity, offset: Vector)
@@ -97,7 +97,7 @@
 ---@field m_poisonDamageTimer integer : 0x238
 ---@field m_burnDamageTimer integer : 0x23c
 ---@field m_bleedingCountdown integer : 0x240
----@field m_bleedDamageDistance_qqq number : 0x244
+---@field m_bleedDamageProgress number : 0x244
 ---@field m_magnetizedCountdown integer : 0x248
 ---@field m_baitedCountdown integer : 0x24c
 ---@field m_knockback_countdown integer : 0x250

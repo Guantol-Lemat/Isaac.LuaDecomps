@@ -63,7 +63,6 @@ function Stub.GetDailyChallenge(ctx) end
 ---@return Component.Level
 function Stub.GetLevel(game) end
 
----@param ctx Context.Common
 ---@param game Component.Game
 ---@param type EntityType | integer
 ---@param variant integer
@@ -73,7 +72,7 @@ function Stub.GetLevel(game) end
 ---@param subtype integer
 ---@param seed integer
 ---@return Component.Entity
-function Stub.Spawn(ctx, game, type, variant, position, velocity, spawner, subtype, seed) end
+function Stub.Spawn(game, type, variant, position, velocity, spawner, subtype, seed) end
 
 ---@param game Component.Game
 ---@param debug eDebugId | integer

@@ -68,7 +68,7 @@ local function Init(entity, type, variant, subtype, seed)
     entity.m_burnCountdown = 0
     entity.m_shrinkCountdown = 0
     entity.m_bleedingCountdown = 0
-    entity.m_bleedDamageDistance_qqq = 0.0
+    entity.m_bleedDamageProgress = 0.0
     entity.m_poisonDamageTimer = 0
     entity.m_burnDamageTimer = 0
     entity.m_magnetizedCountdown = 0
