@@ -388,7 +388,7 @@ local function Magnetized_UpdateEffect(entity)
         end
         local pull = (strength * falloff) / (other.m_friction)
 
-        Behavior.first_of({Tear_UpdateMagnetizedPull, Projectile_UpdateMagnetizedPull}, entity, falloff, distance)
+        Behavior.select_behavior({Tear_UpdateMagnetizedPull, Projectile_UpdateMagnetizedPull}, entity, falloff, distance)
         other.m_velocity = other.m_velocity + (otherToEntityDirection * pull)
         ::continue::
     end

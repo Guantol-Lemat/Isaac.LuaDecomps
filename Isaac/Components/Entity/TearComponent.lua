@@ -36,7 +36,7 @@
 ---@field m_deadEye_sprite Sprite : 0x624
 ---@field m_deadEye_canEndStreak boolean : 0x738
 ---@field m_renderHeightRelated boolean : 0x739
----@field m_unkBool boolean : 0x73a
+---@field m_isFireSoundMuted boolean : 0x73a
 ---@field m_posDisplacement Vector : 0x73c
 ---@field m_parentOffset Vector : 0x744
 ---@field m_unkCountdown integer : 0x74c

@@ -21,6 +21,11 @@ local function Clear(hitList)
 end
 
 ---@param hitList Component.HitList
+---@param other Component.HitList
+local function Assign(hitList, other)
+end
+
+---@param hitList Component.HitList
 ---@param entity Component.Entity
 local function AddEntity(hitList, entity)
 end
@@ -38,6 +43,7 @@ local Module = {}
 
 Module.New = New
 Module.Clear = Clear
+Module.Assign = Assign
 Module.AddEntity = AddEntity
 Module.IsInHitList = IsInHitList
 

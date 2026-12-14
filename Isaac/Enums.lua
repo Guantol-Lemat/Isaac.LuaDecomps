@@ -82,6 +82,10 @@ Module.eCompletionType = {
     TAINTED_GROUP2 = 17,
 }
 
+Module.eKnifeEntityFlags = {
+    FLAG_SWORD_BEAM = EntityFlag.FLAG_SPAWN_STICKY_SPIDERS
+}
+
 ---@enum eEntityRefFlags
 Module.eEntityRefFlags = {
     FLAG_CHARMED = 1 << 0,

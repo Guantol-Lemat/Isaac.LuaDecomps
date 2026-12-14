@@ -1,8 +1,8 @@
 ---@class Component.Sprite
 ---@field m_filename string : 0x0
 ---@field m_animDefaultName string : 0x18
----@field m_animState Component.Sprite.AnimationState[] : 0x30
----@field m_overlayAnimState Component.Sprite.AnimationState[] : 0x50
+---@field m_animState Component.Sprite.AnimationState : 0x30
+---@field m_overlayAnimState Component.Sprite.AnimationState : 0x50
 ---@field m_overlayRenderFirst boolean : 0x70
 ---@field m_animData Component.Sprite.AnimationData[] : 0x74
 ---@field m_animCount integer : 0x78

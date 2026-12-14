@@ -307,7 +307,7 @@ local function update_held_knives(weapon, ctx, blackboard)
     end
 
     local mainKnife = blackboard.mainKnife
-    if not mainKnife.m_meleeSwingInputHeld_qqq then
+    if not mainKnife.m_isAttacking then
         mainKnife.m_rotationOffset = 0.0
     end
 
@@ -398,7 +398,7 @@ local function try_shoot_bone(weapon, ctx, blackboard)
         local knife = weapon.m_knives[i].ref
         local index = i - 1
         ---@cast knife Component.Entity.Knife?
-        if knife and (index == 0 or knife.m_meleeSwingInputHeld_qqq) then -- should shoot
+        if knife and (index == 0 or knife.m_isAttacking) then -- should shoot
             IEntityKnife.Shoot(knife, ctx, shootCharge, shootRange)
         end
     end
@@ -1088,7 +1088,7 @@ local function do_bone_swing(weapon, ctx, blackboard, multiShotParams, damageMul
         knife.m_rotation = knifeAngle
         IEntityKnife.InitSwing(knife, numSwings)
         IEntityKnife.Swing(knife, ctx)
-        knife.m_meleeSwingInputHeld_qqq = not blackboard.hasChargedAttack
+        knife.m_isAttacking = not blackboard.hasChargedAttack
         ::continue::
     end
 
@@ -1172,7 +1172,7 @@ local function update_controls(weapon, ctx, blackboard, shootingInput, isShootin
             for i = 1, 4, 1 do
                 local knife = weapon.m_knives[i].ref
                 ---@cast knife Component.Entity.Knife
-                knife.m_meleeSwingInputHeld_qqq = false
+                knife.m_isAttacking = false
             end
 
             weapon.m_bufferDirection = Vector(0.0, 0.0)

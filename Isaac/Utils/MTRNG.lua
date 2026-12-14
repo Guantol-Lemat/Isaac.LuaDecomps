@@ -28,7 +28,7 @@ local function RandomInt(rng, max)
     return Next(rng) % max
 end
 
----@class UnnamedModule
+---@class Utils.MTRNG
 local Module = {}
 
 --#region Module

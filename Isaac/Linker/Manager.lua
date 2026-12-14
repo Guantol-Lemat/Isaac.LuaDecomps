@@ -133,13 +133,12 @@ function Stub.GetActionValue(ctx, param_1, param_2, param_3) end
 ---@return boolean
 function Stub.IsSteamCloudEnabled(manager) end
 
----@param ctx Context.Common
 ---@param Sound SoundEffect | integer
 ---@param Volume number
 ---@param FrameDelay integer
 ---@param Loop boolean
 ---@param Pitch number
-function Stub.PlaySound(ctx, Sound, Volume, FrameDelay, Loop, Pitch) end
+function Stub.PlaySound(Sound, Volume, FrameDelay, Loop, Pitch) end
 
 ---@param ctx Context.Common
 ---@param manager Component.Manager

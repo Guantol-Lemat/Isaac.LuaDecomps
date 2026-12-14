@@ -160,7 +160,7 @@ local function update_fetus_sword(ctx, ctx_update, tear)
         sword_entityKnife.m_charge = 0.0
         sword_entityKnife.m_sword_isCharged = false
     else
-        if sword_entityKnife.m_meleeSwingInputHeld_qqq then
+        if sword_entityKnife.m_isAttacking then
             -- charge sword
             sword_charge = sword_charge + 0.04
             sword_entityKnife.m_charge = sword_charge
@@ -174,7 +174,7 @@ local function update_fetus_sword(ctx, ctx_update, tear)
     -- sword is doing nothing
     local shouldRemove = not sword_entityKnife.m_isFlying and
         not sword_entityKnife.m_isSwinging and
-        not sword_entityKnife.m_meleeSwingInputHeld_qqq
+        not sword_entityKnife.m_isAttacking
 
     if shouldRemove then
         sword_entityKnife:Remove(ctx)

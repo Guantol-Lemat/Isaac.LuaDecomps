@@ -49,6 +49,10 @@ function Stub.GetFlipX(sprite) end
 function Stub.GetFlipY(sprite) end
 
 ---@param sprite Component.Sprite
+---@return string
+function Stub.GetAnimation(sprite) end
+
+---@param sprite Component.Sprite
 ---@return Component.Sprite
 function Stub.constructor(sprite) end
 
@@ -379,6 +383,7 @@ Interface.SetColor = Stub.SetColor
 Interface.GetColor = Stub.GetColor
 Interface.GetFlipX = Stub.GetFlipX
 Interface.GetFlipY = Stub.GetFlipY
+Interface.GetAnimation = Stub.GetAnimation
 Interface.constructor = Stub.constructor
 Interface.construct_from_copy = Stub.construct_from_copy
 Interface.ChangeANM2 = Stub.ChangeANM2
@@ -483,6 +488,10 @@ local Stub_AnimationState = {}
 ---@param BottomRightClamp Vector
 function Stub_AnimationState.Render(animationState, Position, TopLeftClamp, BottomRightClamp) end
 
+---@param animationState Component.Sprite.AnimationState
+---@return integer
+function Stub_AnimationState.GetLength(animationState) end
+
 --#endregion
 
 Interface_LayerState.SetSize = Stub_LayerState.SetSize
@@ -491,3 +500,4 @@ Interface_LayerState.SetColor = Stub_LayerState.SetColor
 Interface_LayerState.SetBlendMode = Stub_LayerState.SetBlendMode
 
 Interface_AnimationState.Render = Stub_AnimationState.Render
+Interface_AnimationState.GetLength = Stub_AnimationState.GetLength

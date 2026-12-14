@@ -1392,12 +1392,11 @@ function Stub.get_laser_offset(ctx, player, res, ID, Direction) end
 ---@return Component.Entity.Laser
 function Stub.FireTechLaser(ctx, player, Position, OffsetID, Direction, LeftEye, OneHit, Source, DamageScale) end
 
----@param ctx Context.Common
 ---@param player Component.Entity.Player
 ---@param ShotDirection Vector
 ---@param param_3 boolean
 ---@return Vector
-function Stub.get_tear_movement_inheritance(ctx, player, ShotDirection, param_3) end
+function Stub.get_tear_movement_inheritance(player, ShotDirection, param_3) end
 
 ---@param player Component.Entity.Player
 ---@return boolean

@@ -7,6 +7,7 @@ local Interface_EntityRef = Interface.EntityRef
 ---@class Interface.EntityPtr
 local Interface_EntityPtr = Interface.EntityPtr
 
+local EntityUpdate = require("Isaac.Core.Entity.Update")
 local EntityProperties = require("Isaac.Core.Entity.Misc")
 local EntityRefComponent = require("Isaac.Components.Entity.EntityRefComponent")
 
@@ -513,12 +514,11 @@ function Stub.IsObstacle(entity) end
 ---@param entity Component.Entity
 function Stub.reset_color(entity) end
 
----@param ctx Context.Common
 ---@param entity Component.Entity
 ---@param Frame integer
 ---@param Offset integer
 ---@return boolean
-function Stub.IsFrame(ctx, entity, Frame, Offset) end
+function Stub.IsFrame(entity, Frame, Offset) end
 
 ---@param entity Component.Entity
 ---@param frame number
@@ -628,17 +628,6 @@ function Stub.AddBleeding(ctx, entity, ref, duration) end
 
 ---@param entity Component.Entity
 function Stub.RemoveStatusEffects(entity) end
-
----@param entity Component.Entity
-function Stub.PreUpdate(entity) end
-
----@param ctx Context.Common
----@param entity Component.Entity
-function Stub.Update(ctx, entity) end
-
----@param ctx Context.Common
----@param entity Component.Entity
-function Stub.Interpolate(ctx, entity) end
 
 ---@param entity Component.Entity
 ---@return boolean
@@ -1058,9 +1047,9 @@ Interface.AddFear = Stub.AddFear
 Interface.AddBurn = Stub.AddBurn
 Interface.AddBleeding = Stub.AddBleeding
 Interface.RemoveStatusEffects = Stub.RemoveStatusEffects
-Interface.PreUpdate = Stub.PreUpdate
-Interface.Update = Stub.Update
-Interface.Interpolate = Stub.Interpolate
+Interface.PreUpdate = EntityUpdate.PreUpdate
+Interface.Update = EntityUpdate.Update
+Interface.Interpolate = EntityUpdate.Interpolate
 Interface.GetRenderZ = EntityProperties.GetRenderZ
 Interface.CanOverwrite = Stub.CanOverwrite
 Interface.Render = Stub.Render

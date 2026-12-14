@@ -1,28 +1,28 @@
----@alias GridEntity.PostInit fun(gridEntity: Component.GridEntity, ctx: Context.Common)
----@alias GridEntity.Update fun(gridEntity: Component.GridEntity, ctx: Context.Common)
----@alias GridEntity.Render fun(gridEntity: Component.GridEntity, position: Vector)
----@alias GridEntity.Hurt fun(gridEntity: Component.GridEntity, ctx: Context.Common, damage: integer)
----@alias GridEntity.Destroy fun(gridEntity: Component.GridEntity, ctx: Context.Common)
----@alias GridEntity.GetWaterClipInfo fun(gridEntity: Component.GridEntity): Component.WaterClipInfo
----@alias GridEntity.CanTakeDamageFromTearFlags fun(gridEntity: Component.GridEntity): boolean
----@alias GridEntity.BeginBatches fun(gridEntity: Component.GridEntity)
----@alias GridEntity.EndBatches fun(gridEntity: Component.GridEntity)
----@alias GridEntity.InitSubclass fun(gridEntity: Component.GridEntity, ctx: Context.Common)
+---@alias Function.GridEntity.PostInit fun(gridEntity: Component.GridEntity)
+---@alias Function.GridEntity.Update fun(gridEntity: Component.GridEntity)
+---@alias Function.GridEntity.Render fun(gridEntity: Component.GridEntity, position: Vector)
+---@alias Function.GridEntity.Hurt fun(gridEntity: Component.GridEntity, damage: integer)
+---@alias Function.GridEntity.Destroy fun(gridEntity: Component.GridEntity, immediate: boolean)
+---@alias Function.GridEntity.GetWaterClipInfo fun(gridEntity: Component.GridEntity): Component.WaterClipInfo
+---@alias Function.GridEntity.CanTakeDamageFromTearFlags fun(gridEntity: Component.GridEntity): boolean
+---@alias Function.GridEntity.BeginBatches fun(gridEntity: Component.GridEntity)
+---@alias Function.GridEntity.EndBatches fun(gridEntity: Component.GridEntity)
+---@alias Function.GridEntity.InitSubclass fun(gridEntity: Component.GridEntity)
 
 ---@class Component.GridEntity
----@field PostInit GridEntity.PostInit
----@field Update GridEntity.Update
----@field Render GridEntity.Render
----@field Hurt GridEntity.Hurt
----@field Destroy GridEntity.Destroy
----@field GetWaterClipInfo GridEntity.GetWaterClipInfo
----@field CanTakeDamageFromTearFlags GridEntity.CanTakeDamageFromTearFlags
----@field BeginBatches GridEntity.BeginBatches
----@field EndBatches GridEntity.EndBatches
----@field InitSubclass GridEntity.InitSubclass
+---@field PostInit Function.GridEntity.PostInit
+---@field Update Function.GridEntity.Update
+---@field Render Function.GridEntity.Render
+---@field Hurt Function.GridEntity.Hurt
+---@field Destroy Function.GridEntity.Destroy
+---@field GetWaterClipInfo Function.GridEntity.GetWaterClipInfo
+---@field CanTakeDamageFromTearFlags Function.GridEntity.CanTakeDamageFromTearFlags
+---@field BeginBatches Function.GridEntity.BeginBatches
+---@field EndBatches Function.GridEntity.EndBatches
+---@field InitSubclass Function.GridEntity.InitSubclass
 ---@field m_desc Component.GridEntityDesc : 0x4
 ---@field m_gridIdx integer : 0x24
 ---@field m_spawnedFrame integer : 0x28
 ---@field m_rng RNG : 0x2c
----@field m_collisionClass EntityGridCollisionClass | integer : 0x3c
+---@field m_collisionClass GridCollisionClass | integer : 0x3c
 ---@field m_sprite Component.Sprite : 0x40

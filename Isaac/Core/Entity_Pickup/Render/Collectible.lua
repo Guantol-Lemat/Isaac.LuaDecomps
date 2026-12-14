@@ -80,7 +80,7 @@ local function RenderEntity(pickup, offset)
 
     render_flip_collectible(ctx)
     render_pedestal(ctx)
-    Behavior.first_of({render_mega_chest_collectibles, render_collectible}, ctx)
+    Behavior.select_behavior({render_mega_chest_collectibles, render_collectible}, ctx)
 end
 
 ---@class Pickup.Render.Collectible

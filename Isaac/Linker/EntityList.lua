@@ -48,13 +48,12 @@ function Stub.RenderShadows(entityList, offset) end
 ---@param entityList Component.EntityList
 function Stub.collide(ctx, entityList) end
 
----@param ctx Context.Common
 ---@param entityList Component.EntityList
 ---@param Position Vector
 ---@param Radius number
 ---@param Partitions EntityPartition | integer
 ---@return Component.EntityList.EL
-function Stub.QueryRadius(ctx, entityList, Position, Radius, Partitions) end
+function Stub.QueryRadius(entityList, Position, Radius, Partitions) end
 
 ---@param ctx Context.Common
 ---@param entityList Component.EntityList

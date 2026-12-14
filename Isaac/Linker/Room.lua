@@ -242,7 +242,7 @@ function Stub.DoGhostsPersist(room) end
 ---@param Pos Vector
 ---@param Margin number
 ---@return Vector
-function Stub.ScreenWrapPosition_wrapper(room, Pos, Margin) end
+function Stub.ScreenWrapPositionSquare(room, Pos, Margin) end
 
 ---@param room Component.Room
 ---@return boolean
@@ -865,12 +865,11 @@ function Stub.IsAmbushActive(ctx) end
 ---@return number
 function Stub.GetLightingAlpha(room) end
 
----@param ctx Context.Common
 ---@param room Component.Room
----@param Pit Component.GridEntity.Pit
----@param Rock Component.GridEntity.Rock
+---@param Pit Component.GridEntity?
+---@param Rock Component.GridEntity
 ---@return boolean
-function Stub.TryMakeBridge(ctx, room, Pit, Rock) end
+function Stub.TryMakeBridge(room, Pit, Rock) end
 
 ---@param room Component.Room
 ---@param GridIndex integer
@@ -1295,7 +1294,7 @@ Interface.InvalidatePickupVision = Stub.InvalidatePickupVision
 Interface.IsSacrificeDone = Stub.IsSacrificeDone
 Interface.IsDeathsListInactive = Stub.IsDeathsListInactive
 Interface.DoGhostsPersist = Stub.DoGhostsPersist
-Interface.ScreenWrapPosition_wrapper = Stub.ScreenWrapPosition_wrapper
+Interface.ScreenWrapPositionSquare = Stub.ScreenWrapPositionSquare
 Interface.IsFirstVisit = Stub.IsFirstVisit
 Interface.spawn_entity_wrapper = Stub.spawn_entity_wrapper
 Interface.GetRenderSurfaceTopLeft = Stub.GetRenderSurfaceTopLeft

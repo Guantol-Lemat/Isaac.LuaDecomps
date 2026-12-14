@@ -1,6 +1,8 @@
 ---@class Interface.Entity_Knife
 local Interface = require("Isaac.Interface.Entity_Knife")
 
+local KnifeUpdate = require("Isaac.Core.Entity_Knife.Update")
+
 --#region Stub
 
 local Stub = {}
@@ -110,12 +112,11 @@ function Stub.ClearReferences(knife) end
 ---@return Component.HitList
 function Stub.get_hit_entities(knife) end
 
----@param ctx Context.Common
 ---@param knife Component.Entity.Knife
 ---@param Direction Vector
 ---@param Source Component.Entity
 ---@param Offset number
-function Stub.InitHomingPath(ctx, knife, Direction, Source, Offset) end
+function Stub.InitHomingPath(knife, Direction, Source, Offset) end
 
 ---@param knife Component.Entity.Knife
 ---@param param_1 Component.Entity.Knife
@@ -138,10 +139,6 @@ function Stub.IsEnchantedNotchedAxe(ctx, knife) end
 
 ---@param ctx Context.Common
 ---@param knife Component.Entity.Knife
-function Stub.Update(ctx, knife) end
-
----@param ctx Context.Common
----@param knife Component.Entity.Knife
 ---@param offset Vector
 function Stub.Render(ctx, knife, offset) end
 
@@ -154,7 +151,7 @@ function Stub.GetRenderZ(knife) end
 function Stub.GetPlayer(knife) end
 
 ---@param knife Component.Entity.Knife
----@return Component.Entity
+---@return Component.Entity.Knife
 function Stub.GetPrimaryKnife(knife) end
 
 ---@param ctx Context.Common
@@ -170,22 +167,19 @@ function Stub.handle_collision(ctx, knife, Collider, Low) end
 ---@param Range number
 function Stub.Shoot(knife, ctx, Charge, Range) end
 
----@param ctx Context.Common
 ---@param knife Component.Entity.Knife
-function Stub.do_shoot_effects(ctx, knife) end
+function Stub.do_shoot_effects(knife) end
 
----@param ctx Context.Common
 ---@param knife Component.Entity.Knife
 ---@param param_1 number
-function Stub.HomeIn(ctx, knife, param_1) end
+function Stub.HomeIn(knife, param_1) end
 
 ---@param knife Component.Entity.Knife
 ---@param param_1 number
 function Stub.Wiggle(knife, param_1) end
 
----@param ctx Context.Common
 ---@param knife Component.Entity.Knife
-function Stub.ScreenWrap(ctx, knife) end
+function Stub.ScreenWrap(knife) end
 
 ---@param knife Component.Entity.Knife
 function Stub.Interpolate(knife) end
@@ -197,11 +191,10 @@ function Stub.Reset(knife) end
 ---@param ctx Context.Common
 function Stub.Swing(knife, ctx) end
 
----@param ctx Context.Common
 ---@param knife Component.Entity.Knife
 ---@param attackCount integer
 ---@param startAnimFrame integer
-function Stub.SpinAttack(ctx, knife, attackCount, startAnimFrame) end
+function Stub.SpinAttack(knife, attackCount, startAnimFrame) end
 
 ---@param ctx Context.Common
 ---@param knife Component.Entity.Knife
@@ -209,9 +202,8 @@ function Stub.SpinAttack(ctx, knife, attackCount, startAnimFrame) end
 ---@return boolean
 function Stub.trigger_notched_axe_hit(ctx, knife, discharge) end
 
----@param ctx Context.Common
 ---@param knife Component.Entity.Knife
-function Stub.update_bone_swing(ctx, knife) end
+function Stub.update_bone_swing(knife) end
 
 ---@param ctx Context.Common
 ---@param knife Component.Entity.Knife
@@ -256,7 +248,7 @@ Interface.CopyProperties = Stub.CopyProperties
 Interface.ApplyMultidimensional = Stub.ApplyMultidimensional
 Interface.ApplyPrism = Stub.ApplyPrism
 Interface.IsEnchantedNotchedAxe = Stub.IsEnchantedNotchedAxe
-Interface.Update = Stub.Update
+Interface.Update = KnifeUpdate.Update
 Interface.Render = Stub.Render
 Interface.GetRenderZ = Stub.GetRenderZ
 Interface.GetPlayer = Stub.GetPlayer

@@ -55,10 +55,9 @@ function Stub.Init(ctx, gridEntity, Seed) end
 ---@param desc Component.GridEntityDesc
 function Stub.Init_Desc(gridEntity, ctx, desc) end
 
----@param ctx Context.Common
 ---@param gridEntity Component.GridEntity
 ---@return Vector
-function Stub.GetPosition(ctx, gridEntity) end
+function Stub.GetPosition(gridEntity) end
 
 ---@param ctx Context.Common
 ---@param gridEntity Component.GridEntity

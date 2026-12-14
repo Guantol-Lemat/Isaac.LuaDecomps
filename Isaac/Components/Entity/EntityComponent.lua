@@ -12,7 +12,7 @@
 ---@alias Function.Entity.GetRenderZ fun(self: Component.Entity): integer
 ---@alias Function.Entity.CanOverwrite fun(self: Component.Entity, myContext: Context.Common): boolean
 ---@alias Function.Entity.SetColor fun(self: Component.Entity, color: Color, duration: integer, priority: integer, fadeout: boolean, shared: boolean)
----@alias Function.Entity.SetCollisionDamage fun(self: Component.Entity, myContext: Context.Common, collisionDamage: number)
+---@alias Function.Entity.SetCollisionDamage fun(self: Component.Entity, collisionDamage: number)
 ---@alias Function.Entity.ClearReferences fun(self: Component.Entity, myContext: Context.Common)
 ---@alias Function.Entity.CanShutDoors fun(self: Component.Entity) : boolean
 ---@alias Function.Entity.IsBoss fun(self: Component.Entity) : boolean

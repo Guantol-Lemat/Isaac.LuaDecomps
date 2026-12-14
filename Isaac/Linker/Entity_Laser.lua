@@ -172,7 +172,6 @@ function Stub.calculate_tear_color(laser) end
 ---@param param_2 boolean
 function Stub.Copy(laser, param_1, param_2) end
 
----@param ctx Context.Common
 ---@param Variant LaserVariant | integer
 ---@param SourcePos Vector
 ---@param AngleDegrees number
@@ -181,7 +180,7 @@ function Stub.Copy(laser, param_1, param_2) end
 ---@param Source Component.Entity?
 ---@param Force boolean
 ---@return Component.Entity.Laser?
-function Stub.ShootAngle(ctx, Variant, SourcePos, AngleDegrees, Timeout, PosOffset, Source, Force) end
+function Stub.ShootAngle(ariant, SourcePos, AngleDegrees, Timeout, PosOffset, Source, Force) end
 
 ---@param laser Component.Entity.Laser
 ---@param Delay integer

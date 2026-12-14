@@ -578,8 +578,7 @@ function Stub.ShowHallucination(ctx, game, FrameCount, BackdropId) end
 ---@param position Vector
 ---@param force number
 ---@param radius number
----@param funcBoolEntityPtr unknown
-function Stub.UpdateStrangeAttractor(game, position, force, radius, funcBoolEntityPtr) end
+function Stub.UpdateStrangeAttractor(game, position, force, radius) end
 
 ---@param ctx Context.Common
 ---@param leaveDoor DoorSlot | integer

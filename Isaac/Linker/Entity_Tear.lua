@@ -146,9 +146,8 @@ function Stub.handle_collision(ctx, tear, Collider, Low) end
 function Stub.SetCollisionDamage(tear, param_1) end
 
 ---@param tear Component.Entity.Tear
----@param ctx Context.Common
 ---@param height number
-function Stub.SetHeight(tear, ctx, height) end
+function Stub.SetHeight(tear, height) end
 
 ---@param ctx Context.Common
 ---@param tear Component.Entity.Tear
@@ -156,14 +155,12 @@ function Stub.SetHeight(tear, ctx, height) end
 function Stub.get_render_height(ctx, tear) end
 
 ---@param tear Component.Entity.Tear
----@param ctx Context.Common
 ---@param Scale number
-function Stub.SetScale(tear, ctx, Scale) end
+function Stub.SetScale(tear, scale) end
 
 ---@param tear Component.Entity.Tear
----@param ctx Context.Common
 ---@param flags BitSet128
-function Stub.SetTearFlags(tear, ctx, flags) end
+function Stub.SetTearFlags(tear, flags) end
 
 ---@param ctx Context.Common
 ---@param tear Component.Entity.Tear
@@ -256,13 +253,12 @@ function Stub.ApplyTearFlagEffects(ctx, entity, position, flags, param_4, param_
 ---@param source Component.Entity
 function Stub.ApplyTearFlagModifiers(ctx, tear, DamageFlags, unused, tearFlags, unused2, source) end
 
----@param ctx Context.Common
 ---@param param_1 Vector
 ---@param param_2 number
 ---@param param_3 number
 ---@param param_4 Component.Entity
 ---@param param_5 BitSet128
-function Stub.TearSplashDamage(ctx, param_1, param_2, param_3, param_4, param_5) end
+function Stub.TearSplashDamage(param_1, param_2, param_3, param_4, param_5) end
 
 ---@param ctx Context.Common
 ---@param tear Component.Entity.Tear
