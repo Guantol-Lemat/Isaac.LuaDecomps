@@ -1813,13 +1813,11 @@ function Stub.CanUsePill(player, effect) end
 ---@param UseFlag UseFlag | integer
 function Stub.UsePill(ctx, player, Effect, Color, UseFlag) end
 
----@param ctx Context.Common
 ---@param player Component.Entity.Player
-function Stub.AddDeadEyeCharge(ctx, player) end
+function Stub.AddDeadEyeCharge(player) end
 
----@param ctx Context.Common
 ---@param player Component.Entity.Player
-function Stub.ClearDeadEyeCharge(ctx, player) end
+function Stub.ClearDeadEyeCharge(player) end
 
 ---@param player Component.Entity.Player
 ---@return CollectibleType | integer
@@ -2270,11 +2268,10 @@ function Stub.GetSalvationScale(player) end
 ---@param player Component.Entity.Player
 function Stub.UpdateSuplexState(ctx, player) end
 
----@param ctx Context.Common
 ---@param player Component.Entity.Player
 ---@param param_1 Component.Entity.Pickup
 ---@return boolean
-function Stub.TryAddToBagOfCrafting(ctx, player, param_1) end
+function Stub.TryAddToBagOfCrafting(player, param_1) end
 
 ---@param ctx Context.Common
 ---@param player Component.Entity.Player

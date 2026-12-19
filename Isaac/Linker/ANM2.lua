@@ -105,7 +105,7 @@ function Stub.Play_Name(sprite, AnimationName, Force) end
 function Stub.Play_Idx(sprite, animIndex) end
 
 ---@param sprite Component.Sprite
----@param AnimationName string
+---@param AnimationName string?
 ---@return boolean
 function Stub.IsPlaying(sprite, AnimationName) end
 

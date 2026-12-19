@@ -171,7 +171,7 @@ end
 ---@param entity Component.Entity.Knife
 ---@param primaryKnife Component.Entity.Knife
 ---@return boolean
-function Knife.IsTemporary(entity, primaryKnife)
+function Knife.IsOneTimeUse(entity, primaryKnife)
     local variant = entity.m_variant
     return primaryKnife ~= entity
         or variant == KnifeVariant.BAG_OF_CRAFTING
@@ -1300,7 +1300,7 @@ function KnifeBase.update_base_knife(entity, player, traits, pivotRadius)
 
     MysteriousLiquidCreep.UpdateEffect(entity)
 
-    if Knife.IsTemporary(entity, primaryKnife) and not primaryKnife.m_isFlying and not primaryKnife.m_isAttacking and not primaryKnife.m_isSwinging then
+    if Knife.IsOneTimeUse(entity, primaryKnife) and not primaryKnife.m_isFlying and not primaryKnife.m_isAttacking and not primaryKnife.m_isSwinging then
         entity:Remove()
     end
 

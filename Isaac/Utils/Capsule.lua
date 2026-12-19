@@ -71,6 +71,24 @@ local function NewFromEndPoints(startPoint, endPoint, radius)
     }
 end
 
+---@param capsule Component.Capsule
+---@param other Component.Capsule
+---@return boolean
+---@return Vector collisionPoint
+local function collide(capsule, other)
+end
+
+---@param capsule Component.Capsule
+---@param scale number
+local function ScaleLength(capsule, scale)
+    -- scale length
+    capsule.halfSegmentLength = (capsule.radius + capsule.halfSegmentLength) * scale - capsule.radius
+
+    -- recalculate points
+    capsule.startPoint = capsule.center - capsule.halfSegmentLength * capsule.direction
+    capsule.endPoint = capsule.center + capsule.halfSegmentLength * capsule.direction
+end
+
 ---@class Utils.Capsule
 local Module = {}
 
@@ -78,6 +96,8 @@ local Module = {}
 
 Module.NewFromDimensions = NewFromDimensions
 Module.NewFromEndPoints = NewFromEndPoints
+Module.collide = collide
+Module.ScaleLength = ScaleLength
 
 --#endregion
 

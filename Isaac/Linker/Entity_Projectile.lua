@@ -150,9 +150,8 @@ function Stub.CanShutDoors(projectile) end
 function Stub.DieFromShielded(projectile) end
 
 ---@param projectile Component.Entity.Projectile
----@param unused Component.Entity
 ---@param velocity Vector
-function Stub.Reflect(projectile, unused, velocity) end
+function Stub.Reflect(projectile, velocity) end
 
 ---@param ctx Context.Common
 ---@param projectile Component.Entity.Projectile

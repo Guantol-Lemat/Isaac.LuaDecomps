@@ -25,12 +25,12 @@
 ---@field m_fallingSpeed number : 0x420
 ---@field m_basePositionOffsetY number : 0x424
 ---@field m_hitList Component.HitList : 0x428
----@field m_setFalseBySpinAttack boolean : 0x434
+---@field m_deadEye_hit boolean : 0x434
 ---@field m_prism_applied boolean : 0x435
 ---@field m_multidimensional_applied boolean : 0x436
 ---@field m_split_applied boolean : 0x437 -- makes the hitlist shared with the split origin
 ---@field m_sword_isCharged boolean : 0x438 -- sword has reached max charge for spin attack
----@field m_usedByUpdateBoneSwing boolean : 0x439
+---@field m_swing_recoilApplied boolean : 0x439
 ---@field m_spinAttack_isActive boolean : 0x43a
 ---@field m_swing_remaining integer : 0x43c
 ---@field m_swing_frameCount integer : 0x43e

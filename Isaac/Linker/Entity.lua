@@ -613,12 +613,11 @@ function Stub.AddMidasFreeze(ctx, entity, source, duration) end
 ---@param duration integer
 function Stub.AddFear(ctx, entity, source, duration) end
 
----@param ctx Context.Common
 ---@param entity Component.Entity
 ---@param source Component.Entity.EntityRef
 ---@param duration integer
 ---@param damage number
-function Stub.AddBurn(ctx, entity, source, duration, damage) end
+function Stub.AddBurn(entity, source, duration, damage) end
 
 ---@param ctx Context.Common
 ---@param entity Component.Entity

@@ -3,9 +3,9 @@
 ---@field m_startAngleDegrees number : 0x368
 ---@field m_angleDegrees number : 0x36c
 ---@field m_lastAngleDegrees number : 0x370
----@field m_tearFlags TearFlags | BitSet128 : 0x378
----@field m_unk_tearflags_qqq TearFlags | BitSet128 : 0x388
----@field m_unk_damageflags_qqq TearFlags | BitSet128 : 0x398
+---@field m_tearFlags BitSet128 : 0x378
+---@field m_unk_tearflags_qqq BitSet128 : 0x388
+---@field m_unk_damageflags_qqq BitSet128 : 0x398
 ---@field m_timeout integer : 0x3a8
 ---@field m_firstUpdate boolean : 0x3ac
 ---@field m_sampleLaser boolean : 0x3ad

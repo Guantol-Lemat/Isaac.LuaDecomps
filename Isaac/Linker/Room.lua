@@ -699,9 +699,9 @@ function Stub.GetClampedGridIndex(room, Pos) end
 function Stub.GetGridIndexByTile(room, GridColumn, GridRow) end
 
 ---@param pos Vector
----@param x integer
----@param y integer
-function Stub.GetGridXY(pos, x, y) end
+---@return integer x
+---@return integer y
+function Stub.GetGridXY(pos) end
 
 ---@param room Component.Room
 ---@param param_2 integer

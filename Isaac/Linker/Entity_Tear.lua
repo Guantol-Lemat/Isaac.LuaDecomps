@@ -236,13 +236,12 @@ function Stub.chain_insert_link(tear, other) end
 ---@return number
 function Stub.SizeIdxToScale(param_1) end
 
----@param ctx Context.Common
 ---@param entity Component.Entity
 ---@param position Vector
 ---@param flags BitSet128
 ---@param param_4 Component.Entity
 ---@param param_5 number
-function Stub.ApplyTearFlagEffects(ctx, entity, position, flags, param_4, param_5) end
+function Stub.ApplyTearFlagEffects(entity, position, flags, param_4, param_5) end
 
 ---@param ctx Context.Common
 ---@param tear Component.Entity.Tear

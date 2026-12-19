@@ -130,6 +130,13 @@ function Stub.IsHighPriority(gridEntityType) end
 ---@param pitch number
 function Stub.PlaySound(ctx, id, volume, frameDelay, unused_qqq, pitch) end
 
+---@param player Component.Entity.Player?
+function Stub.BeginNotchedAxeSwing(player)
+end
+
+function Stub.EndNotchedAxeSwing()
+end
+
 ---@param ctx Context.Common
 ---@param Position Vector
 ---@param Desc Component.GridEntityDesc
@@ -197,6 +204,8 @@ Interface.IsDangerousCrushableOrWalkable = Stub.IsDangerousCrushableOrWalkable
 Interface.IsCrushableOrWalkable = Stub.IsCrushableOrWalkable
 Interface.IsHighPriority = Stub.IsHighPriority
 Interface.PlaySound = Stub.PlaySound
+Interface.BeginNotchedAxeSwing = Stub.BeginNotchedAxeSwing
+Interface.EndNotchedAxeSwing = Stub.EndNotchedAxeSwing
 Interface.GridEntityProjectileBreakEffects = Stub.GridEntityProjectileBreakEffects
 Interface.SetVarData = Stub.SetVarData
 Interface.Render = Stub.Render

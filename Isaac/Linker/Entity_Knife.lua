@@ -1,7 +1,9 @@
 ---@class Interface.Entity_Knife
 local Interface = require("Isaac.Interface.Entity_Knife")
 
+local KnifeMisc = require("Isaac.Core.Entity_Knife.Misc")
 local KnifeUpdate = require("Isaac.Core.Entity_Knife.Update")
+local KnifeSwing = require("Isaac.Core.Entity_Knife.Swing")
 
 --#region Stub
 
@@ -132,10 +134,9 @@ function Stub.ApplyMultidimensional(ctx, knife) end
 ---@return boolean
 function Stub.ApplyPrism(ctx, knife) end
 
----@param ctx Context.Common
 ---@param knife Component.Entity.Knife
 ---@return boolean
-function Stub.IsEnchantedNotchedAxe(ctx, knife) end
+function Stub.IsEnchantedNotchedAxe(knife) end
 
 ---@param ctx Context.Common
 ---@param knife Component.Entity.Knife
@@ -188,34 +189,27 @@ function Stub.Interpolate(knife) end
 function Stub.Reset(knife) end
 
 ---@param knife Component.Entity.Knife
----@param ctx Context.Common
-function Stub.Swing(knife, ctx) end
+function Stub.Swing(knife) end
 
 ---@param knife Component.Entity.Knife
 ---@param attackCount integer
 ---@param startAnimFrame integer
 function Stub.SpinAttack(knife, attackCount, startAnimFrame) end
 
----@param ctx Context.Common
 ---@param knife Component.Entity.Knife
 ---@param discharge integer
 ---@return boolean
-function Stub.trigger_notched_axe_hit(ctx, knife, discharge) end
+function Stub.trigger_notched_axe_hit(knife, discharge) end
 
----@param knife Component.Entity.Knife
-function Stub.update_bone_swing(knife) end
-
----@param ctx Context.Common
 ---@param knife Component.Entity.Knife
 ---@param param_1 Vector
 ---@param param_2 Component.Entity
 ---@param param_3 Vector
 ---@param param_4 number
 ---@param param_5 number
----@param param_6 integer
----@param param_7 integer
+---@param param_6 integer | DamageFlag
 ---@param param_8 boolean
-function Stub.trigger_collision(ctx, knife, param_1, param_2, param_3, param_4, param_5, param_6, param_7, param_8) end
+function Stub.trigger_collision(knife, param_1, param_2, param_3, param_4, param_5, param_6, param_8) end
 
 --#endregion
 
@@ -247,7 +241,7 @@ Interface.InitHomingPath = Stub.InitHomingPath
 Interface.CopyProperties = Stub.CopyProperties
 Interface.ApplyMultidimensional = Stub.ApplyMultidimensional
 Interface.ApplyPrism = Stub.ApplyPrism
-Interface.IsEnchantedNotchedAxe = Stub.IsEnchantedNotchedAxe
+Interface.IsEnchantedNotchedAxe = KnifeMisc.IsEnchantedNotchedAxe
 Interface.Update = KnifeUpdate.Update
 Interface.Render = Stub.Render
 Interface.GetRenderZ = Stub.GetRenderZ
@@ -264,5 +258,5 @@ Interface.Reset = Stub.Reset
 Interface.Swing = Stub.Swing
 Interface.SpinAttack = Stub.SpinAttack
 Interface.trigger_notched_axe_hit = Stub.trigger_notched_axe_hit
-Interface.update_bone_swing = Stub.update_bone_swing
+Interface.update_bone_swing = KnifeSwing.UpdateBoneSwing
 Interface.trigger_collision = Stub.trigger_collision
